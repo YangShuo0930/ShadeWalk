@@ -1,0 +1,21 @@
+{
+  "snapshot": "2026-11-04",
+  "timezone": "Asia/Singapore",
+  "windowStart": "2026-08-06",
+  "windowEnd": "2026-11-03",
+  "earliest": "2014-01-26",
+  "latest": "2026-11-04",
+  "totalCollected": 10692,
+  "insideAllDates": 4548,
+  "inside90Days": 1649,
+  "tagInside": 4320,
+  "strictCaptionInside": 228,
+  "referencePlaces": 331,
+  "instagramLocations": 466,
+  "routable": 789,
+  "sourceFile": "instagram_caption_results.gpkg",
+  "inputLayer": "study_posts_all_dates",
+  "entityPolicy": "Separate Instagram location IDs and OSM POI IDs; no proximity merging.",
+  "routePolicy": "Nearest main-network node, <=100m straight connector, not a verified entrance.",
+  "credits": "\u00a9 OpenStreetMap contributors, ODbL 1.0 \u00b7 Public Instagram sample collected with Apify"
+}

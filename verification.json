@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "catalogueRecords": 797,
+  "routable": 789,
+  "insideAll": 4548,
+  "inside90": 1649,
+  "recentTaggedOnly": 1518,
+  "allTaggedOnly": 4320,
+  "shortestMetres": 2906,
+  "shadeRouteMetres": 3096,
+  "suggestion": [
+    "ACM (Asian Civilisations Museum)",
+    "ArtScience Museum",
+    "Merlion Park • Singapore"
+  ],
+  "suggestedWalkMinutes": 59
+}

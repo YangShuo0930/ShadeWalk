@@ -1,0 +1,47 @@
+{
+  "points": 4176,
+  "pointsNear": 4013,
+  "pointsScored": 3844,
+  "matchMetres": 20.0,
+  "networkKm": 467.4,
+  "coveredKm": 250.9,
+  "coverage": 0.537,
+  "hiddenKm": 17.2,
+  "meanLevel": 1.432,
+  "segmentsScored": 8429,
+  "spearman": {
+    "shelter": 0.149,
+    "tree": 0.072,
+    "model9": 0.207,
+    "model13": 0.205,
+    "model17": 0.157,
+    "bld9": 0.131,
+    "bld13": 0.133,
+    "bld17": 0.072
+  },
+  "agreement": {
+    "comparedKm": 264.2,
+    "sviHighModelLow13": 16.6,
+    "sviLowModelHigh13": 6.9,
+    "sviHigh": 44.2,
+    "sviLow": 43.9,
+    "sviHighNoTreeNoShelter": 21.9,
+    "sviLowButSatelliteTree": 2.6
+  },
+  "ratioSpearman": {
+    "tree": 0.174,
+    "canopy": 0.124,
+    "shelter": 0.085,
+    "umbrella": 0.013,
+    "sky": -0.514,
+    "building": 0.052,
+    "shadow": -0.006
+  },
+  "imageYears": {
+    "from2024": 0.772,
+    "before2020": 0.127,
+    "min": 2008,
+    "max": 2026
+  },
+  "method": "Each 5 m network sample takes the nearest scored SVI point within 20 m. Indoor and tunnel segments are not matched. Levels: none 0, low 1, medium 2, high 3."
+}

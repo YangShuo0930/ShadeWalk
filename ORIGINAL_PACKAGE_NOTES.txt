@@ -1,0 +1,48 @@
+ShadeWalk 数据包（打包日期 2026-11-04）
+AI for Urbanism 小组项目：新加坡中央区 MRT 遮阴步行路线原型
+
+打开方式
+- GIS：双击 Study Area Project.qgz，用 QGIS 3.44 或更新版本打开（共 16 个图层）。
+- 网站：双击 web-prototype/index.html，需要联网加载地图库。
+- 请保持文件夹结构不变，否则 QGIS 项目和脚本会找不到数据。
+
+文件说明
+Central Area Boundary.gpkg                      中央区整体边界（原始文件）
+Central Area Zones (Within Central Region).gpkg 中央区 11 个规划区（原始文件）
+Central Area Orange Zones.gpkg                  研究区 7 个规划区
+Central Area Orange Merged.gpkg                 研究区合并成一个面
+Study Area Data.gpkg                            研究区、MRT 出入口、景点、公园、主要道路、高速公路
+OSM Walk and Buildings.gpkg                     步行路网（SEGMENT_ID）、节点、建筑、建筑分段、buildings_3d
+LTA Pedestrian Data.gpkg                        有盖连廊、人行道、天桥和地下通道
+Tree Canopy Height 1m.tif                       Meta/WRI 树冠高度
+ESA WorldCover 10m 2021.tif                     ESA 土地覆盖，树木是第 10 类
+Study Area Project.qgz                          配好图层和样式的 QGIS 项目
+web-prototype/index.html                        网站界面
+web-prototype/data.js                           网站使用的路线和底图数据（由脚本生成）
+web-prototype/build_data.py                     生成 data.js 的脚本
+
+重要约定
+- SVI 同学请直接使用本包里的 OSM Walk and Buildings.gpkg。SEGMENT_ID 是这次下载时生成的，重新下载后可能对不上。
+- 坐标系：所有矢量数据都是 EPSG:4326，Meta 树冠是 EPSG:3857，ESA 是 EPSG:4326。计算距离前请转成 EPSG:3414。
+
+数据来源
+- OpenStreetMap（© OpenStreetMap contributors，ODbL，下载于 2026-11-04）
+- LTA DataMall：Covered Linkway、Footpath、Pedestrian Overhead Bridge/Underpass（2026 年 9 月版）
+- data.gov.sg：SLA National Map Line、LTA MRT Station Exit、STB Tourist Attractions、NParks Parks
+- Meta/WRI 树冠高度图（Tolan et al., 2024，CC BY 4.0，影像主要拍于 2017-2019 年）
+- ESA WorldCover 2021 v200（CC BY 4.0）
+
+已知局限
+- 这是原型结果，尚未经过实地核查。
+- 遮蔽比例可能偏高：树冠取 Meta 和 ESA 的并集，两者差异大；部分建筑高度是估算值。
+- 三档距离和遮阴的权重尚未校准；太阳位置只按 2026-11-15 的 9:00、13:00、17:00 计算。
+- 景点数据是 2015 年的，开放情况要核实。
+- 网站目前只支持 10 个 MRT 站和 14 个景点。SVI 分数和社交媒体热度尚未接入。
+- 对话输入框只解析关键词，没有连接 AI 模型。
+
+使用限制
+- LTA DataMall 的使用条款写明仅限个人、非商业使用，转载或分发需要 LTA 书面许可。
+  本包仅供课程小组内部使用，请勿公开发布；对外发布前请先向 LTA 确认。
+- 本包不含原始的 DATA SOURCE.zip（约 171 MB）。只有重新运行 build_data.py 时才需要它，运行方式：
+  python build_data.py "DATA SOURCE.zip 的路径"
+  脚本需要 geopandas、rasterio、shapely，并需联网读取 ESA 数据。
